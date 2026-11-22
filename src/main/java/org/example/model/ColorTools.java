@@ -26,8 +26,9 @@ public class ColorTools {
         if (numberColors > size){
             return staticColors;
         }
-        int startingIndex = new java.util.Random().nextInt(0, size);
+        int startingIndex = 0;// new java.util.Random().nextInt(0, size);
         if (startingIndex > (startingIndex + numberColors) % size){
+            // System.out.println((startingIndex + numberColors) % size + " - " + ((startingIndex + numberColors) % size + numberColors));
             return staticColors.subList((startingIndex + numberColors) % size, (startingIndex + numberColors) % size + numberColors);
         }
         return staticColors.subList(startingIndex, (startingIndex + numberColors) % size);
