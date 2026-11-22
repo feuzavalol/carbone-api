@@ -12,5 +12,9 @@ public enum CommitteeCategory {
     Gala,
     BDA_ASSO,
     BDE_ASSO,
-    BDS_ASSO
+    BDS_ASSO,
+    Trente_MA,
+    Mines_a_jeux,
+    Burkinaction,
+    Mines_brasseurs
 }
