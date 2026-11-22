@@ -6,13 +6,15 @@ import org.example.model.User;
 import org.example.model.requests.LoginRequest;
 import org.example.model.requests.RegisterRequest;
 import org.example.model.responses.AuthResponse;
+import org.example.security.AuthenticatedUser;
+import org.example.security.SecurityUtil;
 import org.example.service.AuthService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
-import java.util.UUID;
 
 @CrossOrigin(origins = "http://localhost:5173/")
 @RestController
@@ -45,8 +47,18 @@ public class AuthController {
     }
 
     @PostMapping("registerAdmin")
-    public AuthResponse register(@RequestBody RegisterRequest request) {
-        return authService.register(request);
+    public AuthResponse register(
+            @RequestBody RegisterRequest request,
+            @AuthenticationPrincipal AuthenticatedUser currentUser
+    ) {
+        if (SecurityUtil.isUserAdmin(currentUser)){
+            System.out.println("user is admin");
+            return authService.register(request);
+        }
+        else {
+            throw new RuntimeException("User is not admin");
+        }
+
     }
 
 
