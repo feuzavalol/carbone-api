@@ -24,11 +24,13 @@ public class SummaryService {
     private final TransportItemService transportItemService;
     private final GoodItemService goodItemService;
     private final GoodService goodService;
+    private final CommitteeService committeeService;
     public final String mainLabel = "kgC02éq";
 
-    public SummaryService(FoodItemService foodItemService, ConsumptionService consumptionService,
+    public SummaryService(CommitteeService committeeService, FoodItemService foodItemService, ConsumptionService consumptionService,
                           FoodService foodService, MealTypeService mealTypeService,
                           TransportItemService transportItemService, GoodItemService goodItemService, GoodService goodService) {
+        this.committeeService = committeeService;
         this.foodItemService = foodItemService;
         this.consumptionService = consumptionService;
         this.foodService = foodService;
@@ -47,6 +49,7 @@ public class SummaryService {
                     break;
                 case "good":
                     labels.add(goodService.getName(item.getObjectId()));
+                    break;
             }
 
         }
@@ -80,7 +83,8 @@ public class SummaryService {
     }
 
     public SummaryDTO getMealSummary(UUID committeeId) {
-        List<List<FoodItem>> itemsByMeal = foodItemService.getFoodItemListOrganizedByMealTypeForListe(committeeId);
+        boolean isListe = committeeService.isListe(committeeId);
+        List<List<FoodItem>> itemsByMeal = foodItemService.getFoodItemListOrganizedByMealType(committeeId, isListe);
         List<Double> carbonValues = new ArrayList<>();
         for (List<FoodItem> foodItems : itemsByMeal) {
             Double totalCost = consumptionService.getTotalCost(foodItems);
@@ -92,7 +96,7 @@ public class SummaryService {
         List<String> colors = ColorTools.staticRandomColors(carbonValues.size());
         datasets.add(new Dataset(mainLabel,carbonValues,colors));
 
-        return new SummaryDTO(mealTypeService.getNameForMealListe(),datasets);
+        return new SummaryDTO(mealTypeService.findNameForMeal(isListe),datasets);
     }
 
 //    public SummaryDTO getTransportSummary(UUID committeeId) {

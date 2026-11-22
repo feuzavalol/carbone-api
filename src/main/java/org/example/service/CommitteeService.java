@@ -21,10 +21,15 @@ public class CommitteeService {
         this.carbonService = carbonService;
     }
 
-    public CommitteeDTO getCommittee(UUID id) {
+    public CommitteeDTO getCommitteeDTO(UUID id) {
         Committee committee = repo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Committee not found for id:" + id));
         return new CommitteeDTO(committee.getId(),committee.getCategory(),committee.getNumber(),committee.getYear());
+    }
+
+    public Committee getCommittee(UUID id) {
+        return repo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Committee not found for id:" + id));
     }
 
     private List<CommitteeDTO> convertToDTO(List<Committee> committeeList){

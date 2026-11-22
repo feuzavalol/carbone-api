@@ -127,8 +127,15 @@ public class FoodItemService {
         return result;
     }
 
-    public List<List<FoodItem>> getFoodItemListOrganizedByMealTypeForListe(UUID committeeId){
-        List<MealType> mealTypeList = mealTypeService.findAllListe();
+    public List<List<FoodItem>> getFoodItemListOrganizedByMealType(UUID committeeId, boolean isListe){
+        List<MealType> mealTypeList;
+        if (isListe){
+            mealTypeList = mealTypeService.findAllListe();
+        }
+        else {
+            mealTypeList = mealTypeService.findAllNonListe();
+        }
+
         List<List<FoodItem>> result = new java.util.ArrayList<>();
         for (MealType mealType : mealTypeList){
             List<FoodItem> items = repository.findByCommitteeIdAndCategoryId(committeeId,mealType.getId())
@@ -164,7 +171,7 @@ public class FoodItemService {
             List<FoodItem> foodItems = repository.findByCommitteeId(committeeId).orElse(new ArrayList<>());
             List<MealType> committeeMealTypes = foodItems.stream().map(FoodItem::getCategoryId).map(mealTypeService::findById).toList();
             List<MealType> availableMealTypes = mealTypes.stream().filter((mealType) -> !committeeMealTypes.contains(mealType)).toList();
-            return mealTypeService.getFirstMeal(availableMealTypes);
+            return mealTypeService.findFirstAvailableMeal(availableMealTypes);
         }
     }
 }

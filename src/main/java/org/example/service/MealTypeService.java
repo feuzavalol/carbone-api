@@ -42,17 +42,15 @@ public class MealTypeService {
         return ids.stream().map((UUID id) -> mealTypeRepository.findById(id).orElse(null)).toList();
     }
 
-    public List<String> getNameForMealListe() {
-        List<MealType> result = findAllListe();
+    public List<String> findNameForMeal(boolean isListe) {
+        List<MealType> result = isListe ? findAllListe() :  findAllNonListe();
         return result.stream().map(MealType::getName).toList();
     }
 
-    public MealType getFirstMeal(List<MealType> mealTypes){
+    public MealType findFirstAvailableMeal(List<MealType> mealTypes){
         MealType result = mealTypes.get(0);
-        System.out.println(mealTypes);
         for (MealType mealType : mealTypes){
             if (mealType.lowerThan(result)){
-                System.out.println(result + " -> " + mealType);
                 result = mealType;
             }
         }

@@ -22,7 +22,7 @@ public class CommitteeController {
     public ResponseEntity<CommitteeDTO> findCommittee(
             @RequestParam UUID id
     ){
-        CommitteeDTO response = service.getCommittee(id);
+        CommitteeDTO response = service.getCommitteeDTO(id);
         return ResponseEntity.ok(response);
     }
 
