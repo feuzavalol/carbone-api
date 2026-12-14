@@ -3,7 +3,7 @@ package org.example.controller;
 import org.example.model.ExpectedUnit;
 import org.example.model.Good;
 import org.example.model.GoodCategory;
-import org.example.model.requests.good.RemoveGoodItemRequest;
+import org.example.model.requests.good.CreateGoodRequest;
 import org.example.model.requests.good.ModifyGoodRequest;
 import org.example.model.requests.good.RemoveGoodRequest;
 import org.example.model.responses.CarbonResponse;
@@ -81,7 +81,7 @@ public class GoodController {
 
     @PostMapping("/createGood")
     public ResponseEntity<Map<String,Good>> createGood(
-            @RequestBody ModifyGoodRequest request,
+            @RequestBody CreateGoodRequest request,
             @AuthenticationPrincipal AuthenticatedUser currentUser
     ){
         if (SecurityUtil.isUserAdmin(currentUser)){
