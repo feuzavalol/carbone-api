@@ -7,6 +7,8 @@ import org.example.repository.UserRepo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -22,6 +24,10 @@ public class UserService {
     public UserService(CommitteeRepo committeeRepository, UserRepo userRepository) {
         this.committeeRepository = committeeRepository;
         this.userRepository = userRepository;
+    }
+
+    public void persistDateUpdate(User user){
+        user.setUpdateAt(Date.valueOf(LocalDate.now()));
     }
 
     public UUID parseId(String rawId) {

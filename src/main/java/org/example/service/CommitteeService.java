@@ -62,4 +62,20 @@ public class CommitteeService {
         if (committee == null) {throw new RuntimeException("Committee not found for id:" + id);}
         return committee.isListe();
     }
+
+    public Committee findCommittee(CommitteeCategory category,int number, int year){
+        Committee committee;
+        if (number == 0){
+            committee = repo.findByCategoryAndYear(
+                    category,
+                    year).orElseThrow(() -> new RuntimeException("No committee found with these informations: "+category+ " - "+year));
+        }
+        else {
+            committee = repo.findByCategoryAndNumberAndYear(
+                    category,
+                    number,
+                    year).orElseThrow(() -> new RuntimeException("No committee found with these informations: " + category + " - n°" + number + " - " + year));
+        }
+        return committee;
+    }
 }
