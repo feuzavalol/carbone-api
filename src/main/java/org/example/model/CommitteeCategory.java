@@ -16,5 +16,10 @@ public enum CommitteeCategory {
     Trente_MA,
     Mines_a_jeux,
     Burkinaction,
-    Mines_brasseurs
+    Mines_brasseurs,
+    FORUM_ASSO,
+    Cybermines,
+    Sonomines,
+    Raid,
+    Club_photo
 }

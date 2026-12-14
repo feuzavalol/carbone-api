@@ -28,4 +28,10 @@ public class Committee {
 
     public boolean getActive() {return active;}
     public Date getCreationDate() {return created_at;}
+
+    public void sanitize() {
+        if (this.created_at == null) {
+            this.created_at = new Date(System.currentTimeMillis());
+        };
+    }
 }

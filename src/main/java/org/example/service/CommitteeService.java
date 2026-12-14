@@ -6,6 +6,7 @@ import org.example.repository.*;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
@@ -47,6 +48,12 @@ public class CommitteeService {
         return convertToDTO(committeeList);
     }
 
+    public List<CommitteeDTO> getAllCommittee(){
+        List<Committee> committeeList = repo.findAll();
+
+        return convertToDTO(committeeList);
+    }
+
     public List<Integer> getYears() {
         return repo.findAll().stream().map(Committee::getYear).distinct().toList();
     }
@@ -57,9 +64,21 @@ public class CommitteeService {
         return committeeList.stream().map(committee -> committee.getCategory().toString()).distinct().toList();
     }
 
+    public List<String> getAllCategories() {
+        return Arrays.stream(CommitteeCategory.values()).map(CommitteeCategory::toString).toList();
+    }
+
     public boolean isListe(UUID id) {
         Committee committee = repo.findById(id).orElse(null);
         if (committee == null) {throw new RuntimeException("Committee not found for id:" + id);}
         return committee.isListe();
+    }
+
+    public Committee createCommittee(Committee committee) {
+        committee.sanitize();
+        if (committee.getId() != null && repo.existsById(committee.getId())) {
+            throw new RuntimeException("This committee already exists and shouldn't modify through this way: "+committee);
+        }
+        return repo.save(committee);
     }
 }
