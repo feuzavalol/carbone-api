@@ -2,8 +2,12 @@ package org.example.controller;
 
 
 import org.example.model.User;
+import org.example.security.AuthenticatedUser;
+import org.example.security.SecurityUtil;
 import org.example.service.UserService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,7 +25,16 @@ public class UsersController {
         this.service = service;
     }
     @GetMapping("/users")
-    public List<User.UserDTO> findAllUser() {return service.toDTO(service.getUsers());}
+    public ResponseEntity<Map<String,List<User.UserDTO>>> findAllUser(
+            @AuthenticationPrincipal AuthenticatedUser currentUser
+    ) {
+        if (SecurityUtil.isUserAdmin(currentUser)){
+            List<User.UserDTO> result = service.toDTO(service.getUsers());
+            Map<String, List<User.UserDTO>> map = Map.of("success",result);
+            return  ResponseEntity.ok(map);
+        }
+        return  ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+    }
 
 
     @GetMapping("/roles")
