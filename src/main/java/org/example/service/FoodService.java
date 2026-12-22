@@ -1,7 +1,6 @@
 package org.example.service;
 
 import org.example.model.*;
-import org.example.model.responses.CarbonResponse;
 import org.example.repository.*;
 import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
@@ -13,16 +12,18 @@ import java.util.UUID;
 public class FoodService {
 
     private final FoodRepo foodRepo;
-    private final CarbonService carbonService;
 
-    public FoodService(FoodRepo foodRepo, CarbonService carbonService) {
+    public FoodService(FoodRepo foodRepo) {
 
         this.foodRepo = foodRepo;
-        this.carbonService = carbonService;
     }
 
     public boolean existsById(UUID id){
         return foodRepo.existsById(id);
+    }
+
+    public Food findById(UUID id) {
+        return foodRepo.findById(id).orElseThrow(() -> new RuntimeException("There is no food matching this uuid: "+id));
     }
 
     public List<Food> getFoodList() {return foodRepo.findAll();}
@@ -30,12 +31,6 @@ public class FoodService {
     public Food getFood(UUID foodId) {
         return foodRepo.findById(foodId)
                 .orElseThrow(() -> new RuntimeException("There is no food matching this uuid: "+foodId));
-    }
-
-    public CarbonResponse getCarbonValue(UUID foodId, double quantity) {
-        Food food = getFood(foodId);
-
-        return new CarbonResponse(carbonService.getCarbonValue(food,quantity));
     }
 
     public Double getCostPerUnit(UUID foodId) {

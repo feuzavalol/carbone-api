@@ -5,7 +5,6 @@ import org.example.model.categories.MealType;
 import org.example.model.requests.food.CreateFoodRequest;
 import org.example.model.requests.food.ModifyFoodRequest;
 import org.example.model.requests.food.RemoveFoodRequest;
-import org.example.model.responses.CarbonResponse;
 import org.example.security.AuthenticatedUser;
 import org.example.security.SecurityUtil;
 import org.example.service.MealTypeService;
@@ -39,16 +38,6 @@ public class FoodController {
 
     @GetMapping("/food")
     public List<Food> findAllFood() {return service.getFoodList();}
-
-    @GetMapping("/foodCarbon")
-    public ResponseEntity<CarbonResponse> findCarbonValue(
-            @RequestParam UUID foodId,
-            @RequestParam double quantity
-    ){
-        System.out.println("Someone is trying to fetch carbon value for: "+foodId+" and quantity: "+quantity);
-        CarbonResponse response = service.getCarbonValue(foodId,quantity);
-        return ResponseEntity.ok(response);
-    }
 
     @GetMapping("/foodCategory")
     public ResponseEntity<MealType> findFoodCategory(

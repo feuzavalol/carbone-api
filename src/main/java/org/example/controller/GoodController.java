@@ -6,7 +6,6 @@ import org.example.model.GoodCategory;
 import org.example.model.requests.good.CreateGoodRequest;
 import org.example.model.requests.good.ModifyGoodRequest;
 import org.example.model.requests.good.RemoveGoodRequest;
-import org.example.model.responses.CarbonResponse;
 import org.example.security.AuthenticatedUser;
 import org.example.security.SecurityUtil;
 import org.example.service.GoodService;
@@ -35,15 +34,6 @@ public class GoodController {
 
     @GetMapping("/good")
     public List<Good> findAllGood() {return service.getGoodList();}
-
-    @GetMapping("/goodCarbon")
-    public ResponseEntity<CarbonResponse> findCarbonValue(
-            @RequestParam UUID goodId,
-            @RequestParam double quantity
-    ){
-        CarbonResponse response = service.getCarbonValue(goodId,quantity);
-        return ResponseEntity.ok(response);
-    }
 
     @GetMapping("/goodCategories")
     public ResponseEntity<Map<String,List<String>>> findAllCategory(){

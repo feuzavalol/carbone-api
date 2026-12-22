@@ -2,7 +2,6 @@ package org.example.service;
 
 import jakarta.transaction.Transactional;
 import org.example.model.*;
-import org.example.model.responses.CarbonResponse;
 import org.example.repository.*;
 import org.springframework.stereotype.Service;
 
@@ -13,16 +12,18 @@ import java.util.UUID;
 public class GoodService {
 
     private final GoodRepo goodRepo;
-    private final CarbonService carbonService;
 
-    public GoodService(GoodRepo goodRepo, CarbonService carbonService) {
+    public GoodService(GoodRepo goodRepo) {
 
         this.goodRepo = goodRepo;
-        this.carbonService = carbonService;
     }
 
     public boolean existsById(UUID id){
         return goodRepo.existsById(id);
+    }
+
+    public Good findById(UUID id) {
+        return goodRepo.findById(id).orElseThrow(() -> new RuntimeException("There is no good matching this uuid: "+id));
     }
 
     public List<Good> getGoodList() {return goodRepo.findAll();}
@@ -30,12 +31,6 @@ public class GoodService {
     public Good getGood(UUID goodId) {
         return goodRepo.findById(goodId)
                 .orElseThrow(() -> new RuntimeException("There is no good matching this uuid: "+goodId));
-    }
-
-    public CarbonResponse getCarbonValue(UUID goodId, double quantity) {
-        Good good = getGood(goodId);
-
-        return new CarbonResponse(carbonService.getCarbonValue(good,quantity));
     }
 
     public double getCostPerUnit(UUID objectId) {
@@ -53,7 +48,7 @@ public class GoodService {
             return goodRepo.save(good);
         }
         else {
-            throw new RuntimeException("There is no good matching this uuid: "+good.getId()+"\nHere is the good in question: "+good.toString());
+            throw new RuntimeException("There is no good matching this uuid: "+good.getId()+"\nHere is the good in question: "+good);
         }
     }
 
