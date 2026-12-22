@@ -1,8 +1,6 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.model.Role;
-import org.example.model.User;
 import org.example.model.requests.LoginRequest;
 import org.example.model.requests.RegisterRequest;
 import org.example.model.responses.AuthResponse;
@@ -11,7 +9,6 @@ import org.example.security.SecurityUtil;
 import org.example.service.AuthService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -23,8 +20,6 @@ import java.util.Map;
 public class AuthController {
 
     private final AuthService authService;
-    private final PasswordEncoder passwordEncoder;
-
 
     @PostMapping("/login")
     public AuthResponse login(@RequestBody LoginRequest request) {
@@ -32,18 +27,6 @@ public class AuthController {
         System.out.println("login attempt");
 
         return authService.login(request);
-    }
-
-    @PostMapping("/register")
-    public AuthResponse baseRegister(@RequestBody RegisterRequest request) {
-        User user = new User(
-                request.username(),
-                request.email(),
-                passwordEncoder.encode(request.password()),
-                Role.VIS,
-                null
-        );
-        return authService.saveUser(user);
     }
 
     @PostMapping("registerAdmin")
