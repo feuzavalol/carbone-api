@@ -24,4 +24,5 @@ public enum CommitteeCategory {
     Club_photo,
     TedX,
     Vent_des_mines,
+    Argumines
 }
