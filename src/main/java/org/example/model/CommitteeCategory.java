@@ -21,5 +21,7 @@ public enum CommitteeCategory {
     Cybermines,
     Sonomines,
     Raid,
-    Club_photo
+    Club_photo,
+    TedX,
+    Vent_des_mines,
 }
